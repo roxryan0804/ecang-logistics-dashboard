@@ -1,0 +1,36 @@
+[Unit]
+Description=Ecang Logistics Dashboard (FastAPI + APScheduler)
+Documentation=file:///opt/ecang-logistics-dashboard/README.md
+After=network-online.target postgresql.service docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=logistics
+Group=logistics
+WorkingDirectory=/opt/ecang-logistics-dashboard
+
+# Secrets & config — do not commit real keys
+EnvironmentFile=/etc/ecang-logistics/env
+Environment=TZ=Asia/Shanghai
+
+# Single worker: APScheduler must run in one process only
+ExecStart=/opt/ecang-logistics-dashboard/.venv/bin/gunicorn app.main:app \
+  -k uvicorn.workers.UvicornWorker \
+  -b 0.0.0.0:8000 \
+  --workers 1 \
+  --timeout 120 \
+  --access-logfile - \
+  --error-logfile -
+
+Restart=on-failure
+RestartSec=10
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+# Hardening (adjust if needed)
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

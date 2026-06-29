@@ -1,0 +1,31 @@
+﻿services:
+  - type: web
+    name: ecang-dashboard
+    runtime: docker
+    repo: https://github.com/YOUR_USERNAME/ecang-logistics-dashboard
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ecang-postgres
+          property: connectionString
+      - key: YQN_API_KEY
+        sync: false
+      - key: YQN_API_BASE
+        value: https://hwc-open-api.yqn.com
+      - key: YQN_WAREHOUSES
+        value: BCF_CA_US,CMP_GA_US
+      - key: YQN_MOCK
+        value: "false"
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: TZ
+        value: Asia/Shanghai
+
+databases:
+  - name: ecang-postgres
+    plan: free
+    region: singapore
+    postgresMajorVersion: 16

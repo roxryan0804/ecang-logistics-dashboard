@@ -1,0 +1,11 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.env
+*.log
+data/
+.chrome-logistics-profile/
+node_modules/
+deploy/*.log

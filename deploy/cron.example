@@ -1,0 +1,15 @@
+# 可选：不用 APScheduler 时，用系统 cron（Asia/Shanghai）
+# 编辑后: crontab -e
+
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+TZ=Asia/Shanghai
+
+# 每天 00:00 同步易仓物流
+0 0 * * * cd /opt/ecang-logistics-dashboard && .venv/bin/python -m scripts.run_sync >> /var/log/logistics-sync.log 2>&1
+
+# 每天 08:00 DeepSeek 异常日报
+0 8 * * * cd /opt/ecang-logistics-dashboard && .venv/bin/python -m scripts.generate_daily_report >> /var/log/logistics-report.log 2>&1
+
+# 常驻 Web 服务（无内置定时任务时可注释 app/scheduler 启动）
+# @reboot cd /opt/ecang-logistics-dashboard && .venv/bin/gunicorn app.main:app -k uvicorn.workers.UvicornWorker -b 0.0.0.0:8000
