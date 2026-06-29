@@ -2,7 +2,7 @@
   - type: web
     name: ecang-dashboard
     runtime: docker
-    repo: https://github.com/YOUR_USERNAME/ecang-logistics-dashboard
+    repo: https://github.com/roxryan0804/ecang-logistics-dashboard
     plan: free
     region: singapore
     healthCheckPath: /api/health
